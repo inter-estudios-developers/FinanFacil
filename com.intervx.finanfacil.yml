@@ -1,0 +1,70 @@
+# Manifest Flatpak do FinanFacil — Flathub
+# App-id: com.intervx.finanfacil
+#
+# O runtime org.gnome.Platform ja traz Python 3 + PyGObject + GTK3 +
+# WebKitGTK 4.1, entao o app roda interpretado — nao precisa de Nuitka.
+#
+# ANTES DE ENVIAR AO FLATHUB: substitua o sha256 abaixo pelo hash real
+# do tarball da versao publicada (tag ou commit fixo). O Flathub exige
+# source pinado — nunca branch "main" sem hash.
+#
+# Para gerar o sha256 de um release:
+#   curl -sL https://github.com/inter-estudios-developers/FinanFacil/archive/refs/tags/v5.3.1.tar.gz | sha256sum
+
+app-id: com.intervx.finanfacil
+runtime: org.gnome.Platform
+runtime-version: "48"
+sdk: org.gnome.Sdk
+command: finanfacil
+finish-args:
+  # --- o que o app realmente precisa ---
+  - --share=ipc                 # GTK/Wayland
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri                # aceleracao de video do WebKit
+  - --share=network             # app e um cliente web (finanfacil.web.app)
+  # --- permissoes que aparecem como "aviso" na pagina do Flathub ---
+  # Importar .lic: o app usa Gtk.FileChooserNative (portal de arquivos),
+  # entao NAO precisa de --filesystem — o usuario escolhe o arquivo e o
+  # portal libera so aquele arquivo. Nenhuma permissao extra aqui.
+  # Abrir links https:// no navegador do usuario (Gtk.show_uri)
+  - --talk-name=org.freedesktop.portal.OpenURI
+  # Audio de videos/playback dentro do WebView
+  - --socket=pulseaudio
+  # Copiar codigo/URL para a area de transferencia (funciona sem, mas
+  # --talk-name=org.freedesktop.portal.Clipboard garante persistencia)
+  - --talk-name=org.freedesktop.portal.Clipboard
+cleanup:
+  - /include
+  - /lib/pkgconfig
+  - /share/pkgconfig
+  - /share/aclocal
+  - /share/man
+  - /share/gtk-doc
+  - /share/locale
+  - /share/info
+modules:
+  - name: finanfacil
+    buildsystem: simple
+    builddir: true
+    sources:
+      - type: archive
+        url: https://github.com/inter-estudios-developers/FinanFacil/archive/refs/heads/main.tar.gz
+        sha256: 0000000000000000000000000000000000000000000000000000000000000000
+        strip-components: 1
+    build-commands:
+      # --- app ---
+      - install -Dm644 finanfacil.py /app/share/finanfacil/finanfacil.py
+      - install -Dm644 settings.hjson /app/share/finanfacil/settings.hjson
+      - install -Dm644 icon.png /app/share/finanfacil/icon.png
+      # --- icone no tema hicolor ---
+      - install -Dm644 icon.png /app/share/icons/hicolor/512x512/apps/com.intervx.finanfacil.png
+      # --- entrada de menu ---
+      - install -Dm644 flatpak/com.intervx.finanfacil.desktop /app/share/applications/com.intervx.finanfacil.desktop
+      # --- metadados AppStream ---
+      - install -Dm644 flatpak/com.intervx.finanfacil.metainfo.xml /app/share/metainfo/com.intervx.finanfacil.metainfo.xml
+      # --- wrapper que executa o app com o python do runtime ---
+      - install -Dm755 flatpak/finanfacil /app/bin/finanfacil
+      # --- caches ---
+      - update-desktop-database /app/share/applications
+      - gtk-update-icon-cache -f -t /app/share/icons/hicolor

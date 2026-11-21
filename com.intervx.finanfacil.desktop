@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=FinanFacil
+Comment=Gerencie suas finanças pessoais
+Exec=finanfacil %U
+Icon=com.intervx.finanfacil
+Terminal=false
+Categories=Office;Finance;
+MimeType=x-scheme-handler/finanfacil;
+Keywords=finanças;finanças pessoais;despesas;finanfacil;
+StartupNotify=true
+StartupWMClass=finanfacil

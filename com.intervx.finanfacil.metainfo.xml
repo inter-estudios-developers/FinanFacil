@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.intervx.finanfacil</id>
+  <name>FinanFacil</name>
+  <summary>Gerencie suas finanças pessoais</summary>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer id="com.intervx">
+    <name>Intervexus</name>
+  </developer>
+  <launchable type="desktop-id">com.intervx.finanfacil.desktop</launchable>
+
+  <url type="homepage">https://finanfacil.web.app</url>
+
+  <description>
+    <p>
+      FinanFacil é o aplicativo desktop para gerenciar suas finanças
+      pessoais. Ele renderiza o FinanFacil em uma janela nativa usando
+      WebKitGTK + GTK, com integração com o sistema (ícone, menu de
+      aplicativos e protocolo finanfacil:// para ativação por código).
+    </p>
+    <p>Funcionalidades:</p>
+    <ul>
+      <li>Controle de despesas e receitas</li>
+      <li>Relatórios e gráficos financeiros</li>
+      <li>Ativação de licença por código de 8 dígitos</li>
+      <li>Importação de licença (.lic) por arquivo</li>
+      <li>Integração com o protocolo finanfacil://</li>
+    </ul>
+  </description>
+
+  <releases>
+    <release version="5.3.1" date="2026-11-21">
+      <description>
+        <p>Versão inicial publicada no Flathub.</p>
+      </description>
+    </release>
+  </releases>
+</component>

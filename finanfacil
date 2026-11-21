@@ -1,0 +1,5 @@
+#!/bin/sh
+# Wrapper do FinanFacil dentro do Flatpak.
+# O runtime org.gnome.Platform ja fornece python3 + PyGObject + GTK3 +
+# WebKitGTK 4.1 em /usr — nada de PYTHONPATH ou LD_LIBRARY_PATH aqui.
+exec python3 /app/share/finanfacil/finanfacil.py "$@"
