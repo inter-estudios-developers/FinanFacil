@@ -1,7 +1,7 @@
 {
   "title": "FinanFacil",
   "id-com": "com.intervx.finanfacil",
-  "version": "2.5.1",
-  "link-dw": "https://finanfacil.web.app/downloads/FinanFacil-2.5.1-windows-x64.exe",
+  "version": "4.0.1",
+  "link-dw": "https://github.com/inter-estudios-developers/FinanFacil/releases/download/PC-4.0.1/FinanFacil-Setup.exe",
   "platform": "windows-x64"
 }
